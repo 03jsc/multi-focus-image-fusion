@@ -1,0 +1,88 @@
+{
+  "demo": false,
+  "num_images": 4,
+  "shape": [
+    512,
+    512,
+    3
+  ],
+  "parameters": {
+    "levels": 4,
+    "gamma": 2.0,
+    "sigma": 2.0,
+    "ksize": 5
+  },
+  "metrics": {
+    "average": {
+      "sf": 4.170064926147461,
+      "entropy": 6.279751300811768
+    },
+    "baseline": {
+      "sf": 6.996811866760254,
+      "entropy": 6.309816360473633
+    },
+    "fused": {
+      "sf": 7.509915351867676,
+      "entropy": 6.279752254486084
+    }
+  },
+  "sources": [
+    "source_0.png",
+    "source_1.png",
+    "source_2.png",
+    "source_3.png"
+  ],
+  "pyramids": {
+    "gaussian": [
+      "gaussian_0.png",
+      "gaussian_1.png",
+      "gaussian_2.png",
+      "gaussian_3.png"
+    ],
+    "laplacian": [
+      "laplacian_0.png",
+      "laplacian_1.png",
+      "laplacian_2.png",
+      "laplacian_3.png"
+    ],
+    "fused_laplacian": [
+      "fused_laplacian_0.png",
+      "fused_laplacian_1.png",
+      "fused_laplacian_2.png",
+      "fused_laplacian_3.png"
+    ]
+  },
+  "preprocessing": {
+    "resize": [
+      512,
+      512
+    ],
+    "interpolation": "INTER_AREA",
+    "registration": "none"
+  },
+  "detail_crop_xywh": [
+    128,
+    144,
+    192,
+    192
+  ],
+  "inputs": [
+    {
+      "file": "examples/fiber/fiber1.bmp",
+      "sha256": "ae85fc00f3d9b8cf8f7ac1b07123aff089bdddebd13f57a78a6b60064dcb34ee"
+    },
+    {
+      "file": "examples/fiber/fiber2.bmp",
+      "sha256": "321c1bb5b8fe6d0e62451617d7533d74e8f90b24450abc7d440c4d7aff81926f"
+    },
+    {
+      "file": "examples/fiber/fiber3.bmp",
+      "sha256": "7aa95e1ddf8ba3ab57cdb5d918d47bbcfedddaa1ff59742633100cbad18eafcd"
+    },
+    {
+      "file": "examples/fiber/fiber4.bmp",
+      "sha256": "9cde56de5fa563c6a58f9b513e9ca685e78ebfdd426aa122134263750ad8288c"
+    }
+  ],
+  "fused_png_sha256": "a8fee262cac8345d775d5a7234eb134183456442c408f7ad09abb651790a213a"
+}
