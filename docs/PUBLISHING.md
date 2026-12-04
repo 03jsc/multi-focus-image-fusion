@@ -10,7 +10,7 @@
 
 GitHub 仓库名：`multi-focus-image-fusion`。
 
-建议描述：`General-purpose multi-focus image fusion for all-in-focus reconstruction using Laplacian pyramids; fiber microscopy images are included as examples.`
+建议描述：`Laplacian-pyramid multi-focus image fusion for registered images of the same scene at different focus distances, combining sharp regions to extend the range of sharp detail. Includes ordinary photography and fiber microscopy examples.`
 
 建议 Topics：`image-fusion`、`multi-focus`、`focus-stacking`、`computational-photography`、`microscopy`、`laplacian-pyramid`、`opencv`、`python`。
 

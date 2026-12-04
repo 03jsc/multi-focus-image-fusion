@@ -5,9 +5,9 @@
 [![Tests](https://github.com/03jsc/multi-focus-image-fusion/actions/workflows/ci.yml/badge.svg)](https://github.com/03jsc/multi-focus-image-fusion/actions/workflows/ci.yml)
 [MIT License](LICENSE) · Python ≥ 3.10 · OpenCV · Flask
 
-Combine sharp regions from multiple photographs of **the same scene at different focus distances**. The project uses Gaussian and Laplacian pyramids with sharpness-weighted blending to reconstruct an image with a broader range of sharp detail, aiming for an all-in-focus result.
+A multi-focus image fusion tool based on Laplacian pyramids. It combines **registered images of the same scene at different focus distances**, integrating their sharp regions to extend the range of sharp detail in the result. The repository includes ordinary still-life photographs and fiber microscopy images as examples.
 
-The algorithm can process ordinary photography, close-ups and microscopy images that meet the input requirements. It does not rely on fiber recognition or a model trained for a particular subject. **The fiber microscopy images are examples; the project is not restricted to fibers.** Inputs should show the same scene and be registered beforehand. Results depend on focus coverage, movement, noise and parameter settings.
+The algorithm can process ordinary photography, close-ups and microscopy images that meet the input requirements. It does not depend on fiber recognition or a model trained for a particular subject. Results depend on focus coverage, movement, noise and parameter settings. If a region is out of focus in every input, recovery of its missing detail is not guaranteed. “All-in-focus” describes the fusion goal, not a guaranteed outcome for every scene.
 
 Originally developed as an undergraduate graduation project, this repository provides a command-line interface, a local Flask viewer, sample images and reproducible comparisons.
 
