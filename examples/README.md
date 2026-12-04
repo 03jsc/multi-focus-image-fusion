@@ -1,0 +1,13 @@
+# 示例数据
+
+`fiber/fiber1.bmp` 至 `fiber/fiber4.bmp` 来自原毕业设计项目。项目提供者于 2026-12-04 确认代码和图片均可公开授权，并选择 MIT 许可证；这四张图片随项目采用根目录的 MIT 许可证。
+
+原始图片尺寸略有不同，复用原脚本的统一缩放方式：
+
+```bash
+python -m fiber_fusion --inputs examples/fiber/fiber1.bmp examples/fiber/fiber2.bmp examples/fiber/fiber3.bmp examples/fiber/fiber4.bmp --resize 512 512 --output outputs --serve
+```
+
+缩放不等同于配准。本仓库未额外验证样本的采集设备、空间尺度或生物学标注。
+
+`python -m fiber_fusion --demo` 使用固定随机种子生成合成演示图，不读取这四张真实图片；演示模式和结果报告均有明确标记。自有图片可放在被 Git 忽略的 `data/` 目录。
