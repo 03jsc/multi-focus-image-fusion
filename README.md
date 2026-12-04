@@ -1,5 +1,7 @@
 # Multi-Focus Image Fusion · 多焦点图像融合与全清晰重建
 
+**简体中文** | [English](README.en.md)
+
 [![Tests](https://github.com/03jsc/multi-focus-image-fusion/actions/workflows/ci.yml/badge.svg)](https://github.com/03jsc/multi-focus-image-fusion/actions/workflows/ci.yml)
 [MIT License](LICENSE) · Python ≥ 3.10 · OpenCV · Flask
 
