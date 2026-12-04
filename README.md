@@ -1,9 +1,13 @@
-# Fiber Focus Fusion · 纤维显微图像多焦点融合
+# Multi-Focus Image Fusion · 多焦点图像融合与全清晰重建
 
 [![Tests](https://github.com/03jsc/fiber-focus-fusion/actions/workflows/ci.yml/badge.svg)](https://github.com/03jsc/fiber-focus-fusion/actions/workflows/ci.yml)
 [MIT License](LICENSE) · Python ≥ 3.10 · OpenCV · Flask
 
-基于高斯／拉普拉斯金字塔的多焦点图像融合实验项目。通过清晰度权重的指数增强与高斯平滑，将多个焦平面的信息重建为一张融合图像。项目整理自本科毕业设计，包含四张纤维显微示例图、命令行入口和 Flask 本地展示页。
+面向**同一场景、不同焦点**的多张图像，通过高斯／拉普拉斯金字塔和清晰度加权融合，整合各图中的清晰区域，重建清晰范围更完整的图像，目标是获得全清晰（all-in-focus）的观察效果。
+
+算法可用于满足输入条件的普通摄影、近摄、显微成像等场景，不依赖纤维类别或专门的纤维识别模型。**仓库中的纤维显微图像仅作为多焦点融合示例，项目并不限于纤维图像。**输入应来自同一场景并完成配准；实际效果受焦点覆盖、位移、噪声和参数影响。
+
+项目整理自本科毕业设计，提供命令行入口、Flask 本地展示页、示例图片与可复现的效果对比。
 
 - 支持两张或更多已配准的输入图像，融合计算在本地完成，无需 API Key。
 - 输出融合图、同组输入的基线对比、金字塔可视化和实测指标。
@@ -13,7 +17,7 @@
 
 ## 效果对比
 
-下图使用仓库中 `examples/fiber/fiber1.bmp` 至 `fiber4.bmp` 的真实显微图片。**Input 1–4 为融合前输入，Simple average 为四图平均，Pyramid fusion 为本项目的融合结果。**不同输入的清晰区域有所差异，可结合纤维边缘和交叉区域观察融合前后的变化。
+以下以纤维显微图像为例展示通用的多焦点融合过程，使用仓库中 `examples/fiber/fiber1.bmp` 至 `fiber4.bmp` 的真实图片。**Input 1–4 为融合前输入，Simple average 为四图平均，Pyramid fusion 为本项目的融合结果。**不同输入的清晰区域有所差异，可结合纤维边缘和交叉区域观察融合前后的变化。
 
 ![四张显微输入、简单平均与金字塔融合结果的完整视野对比](docs/images/fusion-overview.png)
 
@@ -67,7 +71,7 @@ source .venv/bin/activate
 python -m pip install -e .
 ```
 
-### 2. 运行真实显微示例
+### 2. 运行示例（纤维显微图像）
 
 ```bash
 python -m fiber_fusion --inputs examples/fiber/fiber1.bmp examples/fiber/fiber2.bmp examples/fiber/fiber3.bmp examples/fiber/fiber4.bmp --resize 512 512 --serve
@@ -87,12 +91,13 @@ python -m fiber_fusion --demo --serve
 
 ## 处理自己的图片
 
-准备至少两张同一视野、已经配准且尺寸相同的 8 位图片，放入 `data/` 等本地目录：
+准备至少两张**同一场景、不同焦点**、已经配准且尺寸相同的 8 位图片，放入 `data/` 等本地目录。可以使用自己拍摄的静物、近摄或显微焦点堆栈，输入无需包含纤维：
 
 ```bash
 python -m fiber_fusion --inputs data/a.png data/b.png data/c.png --output outputs/experiment-01 --serve
 ```
 
+- 不同输入应提供互补的清晰区域；如果某个区域在所有输入中都失焦，融合不能保证恢复其缺失细节。
 - 图片按 BGR 彩色读取，中文路径可用；含空格的路径请加引号。
 - 默认严格检查尺寸。需要显式缩放时追加 `--resize WIDTH HEIGHT`，程序不会自动配准。
 - 缺失或无法解码的输入会报错，不会替换为演示图片。

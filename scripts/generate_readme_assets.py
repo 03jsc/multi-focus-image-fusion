@@ -53,8 +53,8 @@ def main():
     average, fused = result("average.png"), result("fused.png")
     panels = [(f"Input {i + 1}", image) for i, image in enumerate(images)]
     panels += [("Simple average (4 inputs)", average), ("Pyramid fusion (4 inputs)", fused)]
-    overview = panel_grid(panels, 3, "Multi-focus fiber microscopy: inputs and fusion",
-                          "Shared preprocessing: 512 x 512 | levels=4, gamma=2.0, sigma=2.0, ksize=5",
+    overview = panel_grid(panels, 3, "Multi-focus image fusion: inputs and reconstruction",
+                          "Example: fiber microscopy | 512 x 512 | levels=4, gamma=2.0, sigma=2.0, ksize=5",
                           "All panels use the same display scale. No extra sharpening or contrast adjustment.")
     save_image(ASSETS / "fusion-overview.png", overview)
     x, y, width, height = ROI

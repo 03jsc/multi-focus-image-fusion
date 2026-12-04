@@ -1,9 +1,10 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>多焦点纤维图像融合</title>
+<title>多焦点图像融合与全清晰重建</title>
 <style>body{font-family:system-ui,sans-serif;max-width:1200px;margin:32px auto;padding:0 20px;background:#f5f5f5;color:#222}section{background:white;padding:20px;margin:20px 0;border-radius:8px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:16px}img{max-width:100%;height:auto}figure{margin:0}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:10px;border-bottom:1px solid #ddd}.notice{padding:16px;background:#fff0c7}</style></head><body>
-<h1>多焦点纤维图像融合</h1>
-{% if report.demo %}<p class="notice">当前输入为程序生成的合成演示图，不代表真实显微实验结果。</p>{% endif %}
+<h1>多焦点图像融合与全清晰重建</h1>
+<p>整合同一场景、不同焦点图片中的清晰区域，输入需预先配准。</p>
+{% if report.demo %}<p class="notice">当前输入为程序生成的合成演示图，不代表真实拍摄或实验结果。</p>{% endif %}
 <p>{{ report.num_images }} 张输入 · {{ report.shape[1] }} × {{ report.shape[0] }} · 层数 {{ report.parameters.levels }} · γ={{ report.parameters.gamma }} · σ={{ report.parameters.sigma }}</p>
 <section><h2>源图像</h2><div class="grid">{% for name in report.sources %}<figure><img src="{{ url_for('result_file',filename=name) }}" alt="源图像 {{ loop.index }}"><figcaption>输入 {{ loop.index }}</figcaption></figure>{% endfor %}</div></section>
 <section><h2>同组输入的融合结果</h2><div class="grid">{% for name,label in [('average','简单平均'),('baseline','未增强权重基线'),('fused','增强和平滑权重')] %}<figure><a href="{{ url_for('result_file',filename=name+'.png') }}"><img src="{{ url_for('result_file',filename=name+'.png') }}" alt="{{ label }}"></a><figcaption>{{ label }}</figcaption></figure>{% endfor %}</div></section>

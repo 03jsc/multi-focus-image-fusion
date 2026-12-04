@@ -5,7 +5,7 @@ from .pipeline import run
 
 
 def main():
-    parser = argparse.ArgumentParser(description="多焦点纤维图像融合")
+    parser = argparse.ArgumentParser(description="多焦点图像融合与全清晰重建")
     source = parser.add_mutually_exclusive_group(required=True)
     source.add_argument("--demo", action="store_true", help="使用明确标注的合成演示图")
     source.add_argument("--inputs", nargs="+", metavar="IMAGE", help="两张或更多已配准图片")

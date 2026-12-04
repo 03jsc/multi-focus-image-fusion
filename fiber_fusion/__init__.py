@@ -1,1 +1,1 @@
-"""Fiber microscopy multi-focus fusion."""
+"""General-purpose multi-focus image fusion and all-in-focus reconstruction."""

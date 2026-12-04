@@ -33,7 +33,7 @@ def save_image(path, image):
 
 
 def demo_images():
-    """Four synthetic focal bands; these are not microscopy measurements."""
+    """Four synthetic focal bands; these are not real measurements."""
     sharp = np.full((512, 512, 3), 35, np.uint8)
     rng = np.random.default_rng(42)
     for _ in range(100):

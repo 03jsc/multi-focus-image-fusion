@@ -10,7 +10,7 @@
 
 建议 GitHub 仓库名：`fiber-focus-fusion`。
 
-建议描述：`Multi-focus fiber microscopy image fusion using Laplacian pyramids, with a CLI and local Flask viewer.`
+建议描述：`General-purpose multi-focus image fusion for all-in-focus reconstruction using Laplacian pyramids; fiber microscopy images are included as examples.`
 
 建议 Topics：`image-fusion`、`multi-focus`、`microscopy`、`laplacian-pyramid`、`opencv`、`python`。
 
