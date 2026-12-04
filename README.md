@@ -1,6 +1,6 @@
 # Multi-Focus Image Fusion · 多焦点图像融合与全清晰重建
 
-[![Tests](https://github.com/03jsc/fiber-focus-fusion/actions/workflows/ci.yml/badge.svg)](https://github.com/03jsc/fiber-focus-fusion/actions/workflows/ci.yml)
+[![Tests](https://github.com/03jsc/multi-focus-image-fusion/actions/workflows/ci.yml/badge.svg)](https://github.com/03jsc/multi-focus-image-fusion/actions/workflows/ci.yml)
 [MIT License](LICENSE) · Python ≥ 3.10 · OpenCV · Flask
 
 面向**同一场景、不同焦点**的多张图像，通过高斯／拉普拉斯金字塔和清晰度加权融合，整合各图中的清晰区域，重建清晰范围更完整的图像，目标是获得全清晰（all-in-focus）的观察效果。
@@ -50,8 +50,8 @@ SF 描述灰度的空间变化，信息熵描述灰度分布；**二者不能单
 ### 1. 获取项目并创建环境
 
 ```bash
-git clone https://github.com/03jsc/fiber-focus-fusion.git
-cd fiber-focus-fusion
+git clone https://github.com/03jsc/multi-focus-image-fusion.git
+cd multi-focus-image-fusion
 python -m venv .venv
 ```
 
@@ -70,6 +70,8 @@ source .venv/bin/activate
 ```bash
 python -m pip install -e .
 ```
+
+GitHub 仓库与安装包名称为 `multi-focus-image-fusion`；Python 模块入口沿用 `fiber_fusion`，下方命令可直接使用。
 
 ### 2. 运行示例（纤维显微图像）
 
