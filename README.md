@@ -11,17 +11,49 @@
 
 - 支持两张或更多已配准的输入图像，融合计算在本地完成，无需 API Key。
 - 输出融合图、同组输入的基线对比、金字塔可视化和实测指标。
-- 提供真实显微示例与独立的合成演示模式，并在报告中明确标记。
+- 提供普通静物照片、纤维显微图像两组真实示例，以及独立标记的合成演示模式。
 
 [效果对比](#效果对比) · [快速开始](#快速开始) · [处理自己的图片](#处理自己的图片) · [参数与输出](#参数与输出) · [复现对比图](#复现对比图)
 
 ## 效果对比
 
+### 普通照片示例：戒指静物
+
+六张真实照片拍摄同一枚戒指，焦点由前侧宝石逐步移至后侧戒圈。它们来自 Charles McGuinness 的 [focusstack 项目](https://github.com/cmcguinness/focusstack)，原始照片与本组图像衍生作品按 **Apache-2.0** 分发，详见[署名与修改记录](examples/photography/NOTICE.md)。
+
+![六张普通戒指照片与简单平均、基线和多焦点融合结果对比](docs/images/photography/overview.png)
+
+前两行为六张输入，最后一行依次为 **Average（简单平均）／Baseline（未增强权重基线）／Fusion（本项目默认融合）**。下面展示同一位置的局部细节，可对照前侧宝石、金属镶爪与后侧戒圈的清晰度变化。
+
+![六张普通照片与融合结果在相同区域的细节对比](docs/images/photography/detail.png)
+
+[查看完整融合结果](docs/images/photography/fused.png) · [参数、配准矩阵和文件校验值](docs/images/photography/report.json)
+
+原始照片均为 1521×1141，先按比例缩小并取整到 768×576，再以第三张照片为参考做 **ECC 仿射配准**，最后每侧裁掉 16 像素的边界，得到 736×544 的共同有效视野。配准用于减轻调焦引起的位置和尺度变化，位于示例预处理脚本中；主命令行仍要求输入预先配准。六张处理后的输入保存在 `examples/photography/aligned/`。
+
+融合沿用默认参数 `levels=4, gamma=2.0, sigma=2.0, ksize=5`。所有比较均使用同一组配准后输入，不额外锐化或单独调节对比度。
+
+| 方法 | 空间频率 SF | 灰度信息熵（bit） |
+| --- | ---: | ---: |
+| 简单平均 | 7.9396 | 5.1870 |
+| 未增强权重基线 | 9.6465 | 5.2118 |
+| 增强和平滑权重融合 | 9.4765 | 5.1968 |
+
+这些指标描述本组输出，不代表默认方法在每个指标或场景下都最优；基线与融合的差别也包括核大小、指数和平滑设置。
+
+运行这组普通照片示例：
+
+```bash
+python -m fiber_fusion --inputs examples/photography/aligned/step0.png examples/photography/aligned/step1.png examples/photography/aligned/step2.png examples/photography/aligned/step3.png examples/photography/aligned/step4.png examples/photography/aligned/step5.png --output outputs/photography --serve
+```
+
+### 纤维显微图像示例
+
 以下以纤维显微图像为例展示通用的多焦点融合过程，使用仓库中 `examples/fiber/fiber1.bmp` 至 `fiber4.bmp` 的真实图片。**Input 1–4 为融合前输入，Simple average 为四图平均，Pyramid fusion 为本项目的融合结果。**不同输入的清晰区域有所差异，可结合纤维边缘和交叉区域观察融合前后的变化。
 
 ![四张显微输入、简单平均与金字塔融合结果的完整视野对比](docs/images/fusion-overview.png)
 
-### 同一区域的细节
+#### 同一区域的细节
 
 以下六个面板取自上图各图的相同位置：在 512×512 处理图中，以左上角为原点，裁剪 `x=128, y=144, width=192, height=192`。裁剪用于观察局部纤维纹理与边缘，不额外锐化或增强对比度。
 
@@ -31,7 +63,7 @@
 
 本次展示统一将输入缩放为 **512×512**，使用 `levels=4`、`gamma=2.0`、`sigma=2.0`、`ksize=5`。缩放沿用原脚本的预处理方式，可能改变长宽比；本次没有额外执行图像配准。比较面板保持相同显示尺度，没有对单张图片单独进行亮度、锐度或对比度调整。
 
-### 同组输入的指标
+#### 同组输入的指标
 
 下表由本次运行实际计算，三种方法均使用全部四张输入。
 
@@ -89,7 +121,7 @@ python -m fiber_fusion --inputs examples/fiber/fiber1.bmp examples/fiber/fiber2.
 python -m fiber_fusion --demo --serve
 ```
 
-该模式由固定随机种子生成四张合成图像，不读取真实显微示例；网页与 `report.json` 均标注为合成演示。上方 README 对比图来自真实示例，不来自此模式。
+该模式由固定随机种子生成四张合成图像，不读取普通照片或真实显微示例；网页与 `report.json` 均标注为合成演示。上方 README 对比图来自真实示例，不来自此模式。
 
 ## 处理自己的图片
 
@@ -162,7 +194,15 @@ python scripts/generate_readme_assets.py
 - `docs/images/fused.png`：完整融合结果。
 - `docs/images/report.json`：参数、指标、裁剪坐标、输入 SHA-256 和融合 PNG 校验值。
 
-处理过程的其他输出保存在被 Git 忽略的 `outputs/readme/`。数值由代码实际计算；不同依赖版本可能造成细微差异。
+处理过程的其他输出保存在被 Git 忽略的 `outputs/readme/`。
+
+重新配准普通照片并生成其对比图：
+
+```bash
+python scripts/generate_photography_assets.py
+```
+
+脚本只读取仓库已附带的六张原图，无需下载；重建 `examples/photography/aligned/` 中的配准输入，并生成 `docs/images/photography/` 下的总览、局部对比、融合 PNG 与报告。中间结果位于 `outputs/readme-photography/`。数值与变换由代码实际计算，不同依赖版本可能造成细微差异。
 
 ## 项目结构
 
@@ -175,6 +215,7 @@ fiber_fusion/
   __main__.py    # 命令行入口
   templates/     # 展示模板
 examples/fiber/  # 四张显微示例图片
+examples/photography/ # 六张静物原照片、配准输入与第三方许可
 scripts/         # README 对比图生成脚本
 docs/images/     # 对比图与复现记录
 docs/            # 来源、整理记录、验证与发布说明
@@ -194,4 +235,4 @@ GitHub Actions 在 Python 3.10 和 3.12 上运行安装、回归检查及合成�
 
 核心实现整理自原包 `PyramidFusion-main/process1.py`。项目提供者已确认主项目代码与四张示例显微图片可以公开授权。原包的外部 `laplacian_blend-master`、MATLAB 资料与个人毕业材料未随本仓库分发，详见 [来源记录](docs/PROVENANCE.md)。
 
-代码、文档、附带的四张示例图片及其对比图采用 [MIT License](LICENSE)。依赖库遵循各自的许可证。
+主项目代码、文档、原有四张纤维示例图片及其对比图采用 [MIT License](LICENSE)。新增的普通照片及其配准版本、对比图和融合图保留 **Apache-2.0** 许可与 Charles McGuinness 的署名，见 [第三方许可与修改说明](examples/photography/NOTICE.md)。依赖库遵循各自的许可证。

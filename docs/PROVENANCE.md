@@ -12,3 +12,9 @@
 - 毕业论文、查重报告、答辩材料、其他图片及参考论文：不属于本仓库分发内容。
 
 依赖包遵循其各自的许可证。如后续发现适用的上游许可声明，应保留并补充。
+
+## 新增普通照片示例（2026-12-05）
+
+- 原始照片：Charles McGuinness，[cmcguinness/focusstack](https://github.com/cmcguinness/focusstack)，固定提交 `4159421da9503b6a75de1cc4003e6b9ebd3e5ee8` 的 `Input/step0.jpg` 至 `step5.jpg`。上游 README 明确提供这些样例照片，项目采用 Apache-2.0。
+- 原始 JPEG 未更改；配准输入由本项目脚本缩放、ECC 仿射配准和统一裁剪产生。README 的普通照片融合图由本项目算法计算。
+- 上游完整许可证与 README 分别保留在 `examples/photography/LICENSE-APACHE-2.0.txt` 和 `UPSTREAM_README.md`；[NOTICE](../examples/photography/NOTICE.md) 记录署名与各项修改。普通照片和图像衍生作品按 Apache-2.0 分发，不纳入根目录 MIT 的授权声明。

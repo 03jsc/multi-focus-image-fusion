@@ -1,0 +1,247 @@
+{
+  "demo": false,
+  "num_images": 6,
+  "shape": [
+    544,
+    736,
+    3
+  ],
+  "parameters": {
+    "levels": 4,
+    "gamma": 2.0,
+    "sigma": 2.0,
+    "ksize": 5
+  },
+  "metrics": {
+    "average": {
+      "sf": 7.939553737640381,
+      "entropy": 5.18696403503418
+    },
+    "baseline": {
+      "sf": 9.646538734436035,
+      "entropy": 5.211755752563477
+    },
+    "fused": {
+      "sf": 9.476531982421875,
+      "entropy": 5.1968231201171875
+    }
+  },
+  "sources": [
+    "source_0.png",
+    "source_1.png",
+    "source_2.png",
+    "source_3.png",
+    "source_4.png",
+    "source_5.png"
+  ],
+  "pyramids": {
+    "gaussian": [
+      "gaussian_0.png",
+      "gaussian_1.png",
+      "gaussian_2.png",
+      "gaussian_3.png"
+    ],
+    "laplacian": [
+      "laplacian_0.png",
+      "laplacian_1.png",
+      "laplacian_2.png",
+      "laplacian_3.png"
+    ],
+    "fused_laplacian": [
+      "fused_laplacian_0.png",
+      "fused_laplacian_1.png",
+      "fused_laplacian_2.png",
+      "fused_laplacian_3.png"
+    ]
+  },
+  "preprocessing": {
+    "original_size": [
+      1521,
+      1141
+    ],
+    "resize": [
+      768,
+      576
+    ],
+    "interpolation": "INTER_AREA",
+    "registration": {
+      "method": "ECC affine",
+      "reference": "step2.jpg",
+      "gaussian_filter_size": 5,
+      "transforms": [
+        {
+          "file": "step0.jpg",
+          "ecc": 0.9862531829596596,
+          "inverse_map_affine": [
+            [
+              1.0198081731796265,
+              0.0002545799652580172,
+              -7.673472881317139
+            ],
+            [
+              0.0002046114532276988,
+              1.019042730331421,
+              -6.131524085998535
+            ]
+          ]
+        },
+        {
+          "file": "step1.jpg",
+          "ecc": 0.9946003552407493,
+          "inverse_map_affine": [
+            [
+              1.0090932846069336,
+              0.00014145599561743438,
+              -3.654301881790161
+            ],
+            [
+              0.00013640931865666062,
+              1.0087140798568726,
+              -2.922470808029175
+            ]
+          ]
+        },
+        {
+          "file": "step2.jpg",
+          "ecc": 1.0,
+          "inverse_map_affine": [
+            [
+              1.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0
+            ]
+          ]
+        },
+        {
+          "file": "step3.jpg",
+          "ecc": 0.9987846994343449,
+          "inverse_map_affine": [
+            [
+              0.9914094805717468,
+              -0.00018344155978411436,
+              3.268094062805176
+            ],
+            [
+              -0.0001273357920581475,
+              0.9914804100990295,
+              2.30090594291687
+            ]
+          ]
+        },
+        {
+          "file": "step4.jpg",
+          "ecc": 0.9957581858534927,
+          "inverse_map_affine": [
+            [
+              0.9826369285583496,
+              -0.000227043274207972,
+              6.9777302742004395
+            ],
+            [
+              -9.022303856909275e-05,
+              0.9828771352767944,
+              4.8144683837890625
+            ]
+          ]
+        },
+        {
+          "file": "step5.jpg",
+          "ecc": 0.9900846130549539,
+          "inverse_map_affine": [
+            [
+              0.9734005331993103,
+              -0.0005769832641817629,
+              10.355437278747559
+            ],
+            [
+              -0.0003204017411917448,
+              0.9739171266555786,
+              7.566324710845947
+            ]
+          ]
+        }
+      ]
+    },
+    "common_crop_xywh": [
+      16,
+      16,
+      736,
+      544
+    ]
+  },
+  "overview_panel_size": [
+    512,
+    378
+  ],
+  "detail_crop_xywh": [
+    294,
+    149,
+    300,
+    300
+  ],
+  "source": {
+    "repository": "https://github.com/cmcguinness/focusstack",
+    "revision": "4159421da9503b6a75de1cc4003e6b9ebd3e5ee8",
+    "author": "Charles McGuinness",
+    "copyright": "Copyright 2015 Charles McGuinness",
+    "license": "Apache-2.0"
+  },
+  "inputs": [
+    {
+      "file": "examples/photography/step0.jpg",
+      "sha256": "5bcfdc3e89e0ae7e407fb803d8263460a5849675ca1a7d3c0f405b857e610ca6"
+    },
+    {
+      "file": "examples/photography/step1.jpg",
+      "sha256": "994783064c6be1261fedf9f7e0de2ff1d264e395500662e7c721de48c50d6789"
+    },
+    {
+      "file": "examples/photography/step2.jpg",
+      "sha256": "b3e1ce8c191ad18a6785129de64b90dc8e325ce6ed5035778f14864df7d569e4"
+    },
+    {
+      "file": "examples/photography/step3.jpg",
+      "sha256": "b0cbd155844eab88cc73f4213340bfa43420d7c2397f89e7736753cb55154c7b"
+    },
+    {
+      "file": "examples/photography/step4.jpg",
+      "sha256": "0d83b1c4af436fa456cd1819fc454f0ce18735b4213bacaaa27b244c995b4f6a"
+    },
+    {
+      "file": "examples/photography/step5.jpg",
+      "sha256": "f304bcc54c9f140ff2b656ff6f0b6d767a962cce93407e293fdacda747682eb8"
+    }
+  ],
+  "prepared_inputs": [
+    {
+      "file": "examples/photography/aligned/step0.png",
+      "sha256": "d8f5f6c79404b303e6b9e63d44e63e101b4d83504cd9b7712ae0700677e3fd22"
+    },
+    {
+      "file": "examples/photography/aligned/step1.png",
+      "sha256": "5ad014ea00b51a486b6159aec50e0c2cb8e378a2ff9ca0228c3822f5486e15ae"
+    },
+    {
+      "file": "examples/photography/aligned/step2.png",
+      "sha256": "215a42584b17f2a7bcee8727d00148d6e293bf003864126afdcddc0fc69b6931"
+    },
+    {
+      "file": "examples/photography/aligned/step3.png",
+      "sha256": "5191f9a673997d76a6dfd4618de3a3ed08f9ada2761ce82c5eca5fadf03d0d35"
+    },
+    {
+      "file": "examples/photography/aligned/step4.png",
+      "sha256": "0fed84d9266648e3b551981a53f3e54eafc65ffae4d70e4884baf7ea1c7825fc"
+    },
+    {
+      "file": "examples/photography/aligned/step5.png",
+      "sha256": "8a8e31125b7446f0e61191466efb5b4065314a5cabe50f879195941453c2b119"
+    }
+  ],
+  "fused_png_sha256": "2acf4c49d5e6dc82aeac1c6c4eabeaba3fee750a4ad0899f273cca6a3c2c6e65"
+}
